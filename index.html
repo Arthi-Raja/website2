@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login & Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .form-container {
+            background: #1e1e2f;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            color: white;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .register h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+            animation: slideIn 0.6s ease-out backwards;
+        }
+
+        .input-group:nth-child(1) { animation-delay: 0.1s; }
+        .input-group:nth-child(2) { animation-delay: 0.2s; }
+        .input-group:nth-child(3) { animation-delay: 0.3s; }
+        .input-group:nth-child(4) { animation-delay: 0.4s; }
+
+        .input-field {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            border: 2px solid #374151;
+            border-radius: 10px;
+            background: #2d2d44;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-field::placeholder {
+            color: #9ca3af;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 1.1rem;
+        }
+
+        .error-icon {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ef4444;
+            display: none;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            margin-left: 5px;
+            display: none;
+        }
+
+        .input-group.error .error-icon,
+        .input-group.error .error-message {
+            display: block;
+        }
+
+        .input-group.error .input-field {
+            border-color: #ef4444;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 20px;
+            animation: slideIn 0.6s ease-out 0.3s backwards;
+        }
+
+        .forgot-password a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .forgot-password a:hover {
+            color: white;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: scaleIn 0.6s ease-out 0.4s backwards;
+        }
+
+        .btn-login, .btn-register {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ef4444);
+            color: white;
+        }
+
+        .btn-login:hover, .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        .toggle-form {
+            text-align: center;
+            margin-top: 20px;
+            color: #9ca3af;
+            font-size: 0.9rem;
+            animation: slideIn 0.6s ease-out 0.5s backwards;
+        }
+
+        .toggle-form a {
+            color: #8b5cf6;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .toggle-form a:hover {
+            text-decoration: underline;
+        }
+
+        .name-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+            animation: slideIn 0.6s ease-out 0.4s backwards;
+        }
+
+        .gender-group {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 25px;
+            animation: slideIn 0.6s ease-out 0.5s backwards;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #8b5cf6;
+        }
+
+        .radio-option label {
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #374151;
+            border-radius: 10px;
+            font-size: 1rem;
+            color: #9ca3af;
+            background: #2d2d44;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+            animation: slideIn 0.6s ease-out 0.6s backwards;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        select option {
+            background: #2d2d44;
+            color: white;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            animation: slideIn 0.6s ease-out backwards;
+        }
+
+        .checkbox-group:nth-of-type(7) { animation-delay: 0.7s; }
+        .checkbox-group:nth-of-type(8) { animation-delay: 0.8s; }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #8b5cf6;
+        }
+
+        .checkbox-group label {
+            color: white;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Success Page Styles */
+        .success-container {
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .checkmark-circle {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: scaleInBounce 0.6s ease-out;
+        }
+
+        @keyframes scaleInBounce {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .checkmark {
+            font-size: 60px;
+            color: white;
+            animation: checkmarkDraw 0.8s ease-out 0.3s backwards;
+        }
+
+        @keyframes checkmarkDraw {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(-45deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .success-message {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 15px;
+            animation: slideIn 0.8s ease-out 0.5s backwards;
+        }
+
+        .success-submessage {
+            font-size: 1.1rem;
+            color: #9ca3af;
+            margin-bottom: 30px;
+            animation: slideIn 0.8s ease-out 0.7s backwards;
+        }
+
+        @media (max-width: 480px) {
+            .form-container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .name-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Form -->
+        <div id="loginForm" class="form-container">
+            <h1>Login</h1>
+            <form onsubmit="return handleLogin(event)">
+                <div class="input-group" id="emailGroup">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" class="input-field" id="loginEmail" placeholder="Email Address">
+                    <i class="fas fa-exclamation-circle error-icon"></i>
+                    <div class="error-message">Email can't be blank</div>
+                </div>
+
+                <div class="input-group" id="passwordGroup">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" class="input-field" id="loginPassword" placeholder="Password">
+                    <i class="fas fa-exclamation-circle error-icon"></i>
+                    <div class="error-message">Password can't be blank</div>
+                </div>
+
+                <div class="forgot-password">
+                    <a href="#" onclick="event.preventDefault()">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-login">LOGIN</button>
+
+                <div class="toggle-form">
+                    Don't have an account? <a onclick="showRegisterForm()">Register</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Registration Form -->
+        <div id="registerForm" class="form-container register hidden">
+            <h1>Responsive Registration<br>Form</h1>
+            <form onsubmit="return handleRegister(event)">
+                <div class="input-group" id="regEmailGroup">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" class="input-field" id="regEmail" placeholder="Email">
+                    <i class="fas fa-exclamation-circle error-icon"></i>
+                    <div class="error-message">Email is required</div>
+                </div>
+
+                <div class="input-group" id="regPasswordGroup">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" class="input-field" id="regPassword" placeholder="Password">
+                    <i class="fas fa-exclamation-circle error-icon"></i>
+                    <div class="error-message">Password is required</div>
+                </div>
+
+                <div class="input-group" id="regConfirmPasswordGroup">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" class="input-field" id="regConfirmPassword" placeholder="Re-type Password">
+                    <i class="fas fa-exclamation-circle error-icon"></i>
+                    <div class="error-message">Passwords must match</div>
+                </div>
+
+                <div class="name-group">
+                    <div class="input-group" id="firstNameGroup">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" class="input-field" id="firstName" placeholder="First Name">
+                        <i class="fas fa-exclamation-circle error-icon"></i>
+                        <div class="error-message">Required</div>
+                    </div>
+                    <div class="input-group" id="lastNameGroup">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" class="input-field" id="lastName" placeholder="Last Name">
+                        <i class="fas fa-exclamation-circle error-icon"></i>
+                        <div class="error-message">Required</div>
+                    </div>
+                </div>
+
+                <div class="gender-group" id="genderGroup">
+                    <div class="radio-option">
+                        <input type="radio" id="male" name="gender" value="male">
+                        <label for="male">Male</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="female" name="gender" value="female">
+                        <label for="female">Female</label>
+                    </div>
+                </div>
+                <div class="error-message" id="genderError" style="margin-top: -15px; margin-bottom: 15px;">Please select a gender</div>
+
+                <select id="country">
+                    <option value="">Select a country</option>
+                    <option value="us">United States</option>
+                    <option value="uk">United Kingdom</option>
+                    <option value="ca">Canada</option>
+                    <option value="au">Australia</option>
+                    <option value="in">India</option>
+                    <option value="de">Germany</option>
+                    <option value="fr">France</option>
+                </select>
+                <div class="error-message" id="countryError" style="margin-top: -15px; margin-bottom: 15px;">Please select a country</div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms">
+                    <label for="terms">I agree with terms and conditions</label>
+                </div>
+                <div class="error-message" id="termsError" style="margin-top: -5px; margin-bottom: 15px;">You must agree to terms and conditions</div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="newsletter">
+                    <label for="newsletter">I want to receive the newsletter</label>
+                </div>
+
+                <button type="submit" class="btn btn-register">Register</button>
+
+                <div class="toggle-form">
+                    Already have an account? <a onclick="showLoginForm()">Login</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Success Page -->
+        <div id="successPage" class="form-container success-container hidden">
+            <div class="checkmark-circle">
+                <i class="fas fa-check checkmark"></i>
+            </div>
+            <h2 class="success-message">Registration Successful!</h2>
+            <p class="success-submessage">Your account has been created successfully</p>
+            <button class="btn btn-login" onclick="location.reload()">Back to Login</button>
+        </div>
+    </div>
+
+    <script>
+        function showRegisterForm() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+        }
+
+        function showLoginForm() {
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            const emailGroup = document.getElementById('emailGroup');
+            const passwordGroup = document.getElementById('passwordGroup');
+            
+            let isValid = true;
+
+            // Validate email
+            if (email === '') {
+                emailGroup.classList.add('error');
+                isValid = false;
+            } else {
+                emailGroup.classList.remove('error');
+            }
+
+            // Validate password
+            if (password === '') {
+                passwordGroup.classList.add('error');
+                isValid = false;
+            } else {
+                passwordGroup.classList.remove('error');
+            }
+
+            // If valid, switch to registration
+            if (isValid) {
+                document.getElementById('loginForm').classList.add('hidden');
+                document.getElementById('registerForm').classList.remove('hidden');
+            }
+
+            return false;
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            
+            const regEmail = document.getElementById('regEmail').value.trim();
+            const regPassword = document.getElementById('regPassword').value.trim();
+            const regConfirmPassword = document.getElementById('regConfirmPassword').value.trim();
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const gender = document.querySelector('input[name="gender"]:checked');
+            const country = document.getElementById('country').value;
+            const terms = document.getElementById('terms').checked;
+
+            let isValid = true;
+
+            // Validate email
+            if (regEmail === '') {
+                document.getElementById('regEmailGroup').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('regEmailGroup').classList.remove('error');
+            }
+
+            // Validate password
+            if (regPassword === '') {
+                document.getElementById('regPasswordGroup').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('regPasswordGroup').classList.remove('error');
+            }
+
+            // Validate confirm password
+            if (regConfirmPassword === '' || regConfirmPassword !== regPassword) {
+                document.getElementById('regConfirmPasswordGroup').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('regConfirmPasswordGroup').classList.remove('error');
+            }
+
+            // Validate first name
+            if (firstName === '') {
+                document.getElementById('firstNameGroup').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('firstNameGroup').classList.remove('error');
+            }
+
+            // Validate last name
+            if (lastName === '') {
+                document.getElementById('lastNameGroup').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('lastNameGroup').classList.remove('error');
+            }
+
+            // Validate gender
+            if (!gender) {
+                document.getElementById('genderError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('genderError').style.display = 'none';
+            }
+
+            // Validate country
+            if (country === '') {
+                document.getElementById('countryError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('countryError').style.display = 'none';
+            }
+
+            // Validate terms
+            if (!terms) {
+                document.getElementById('termsError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('termsError').style.display = 'none';
+            }
+
+            // If all valid, show success page
+            if (isValid) {
+                document.getElementById('registerForm').classList.add('hidden');
+                document.getElementById('successPage').classList.remove('hidden');
+            }
+
+            return false;
+        }
+
+        // Clear login errors on input
+        document.getElementById('loginEmail').addEventListener('input', function() {
+            document.getElementById('emailGroup').classList.remove('error');
+        });
+
+        document.getElementById('loginPassword').addEventListener('input', function() {
+            document.getElementById('passwordGroup').classList.remove('error');
+        });
+
+        // Clear registration errors on input
+        document.getElementById('regEmail').addEventListener('input', function() {
+            document.getElementById('regEmailGroup').classList.remove('error');
+        });
+
+        document.getElementById('regPassword').addEventListener('input', function() {
+            document.getElementById('regPasswordGroup').classList.remove('error');
+        });
+
+        document.getElementById('regConfirmPassword').addEventListener('input', function() {
+            document.getElementById('regConfirmPasswordGroup').classList.remove('error');
+        });
+
+        document.getElementById('firstName').addEventListener('input', function() {
+            document.getElementById('firstNameGroup').classList.remove('error');
+        });
+
+        document.getElementById('lastName').addEventListener('input', function() {
+            document.getElementById('lastNameGroup').classList.remove('error');
+        });
+
+        const radios = document.querySelectorAll('input[name="gender"]');
+        radios.forEach(function(radio) {
+            radio.addEventListener('change', function() {
+                document.getElementById('genderError').style.display = 'none';
+            });
+        });
+
+        document.getElementById('country').addEventListener('change', function() {
+            document.getElementById('countryError').style.display = 'none';
+        });
+
+        document.getElementById('terms').addEventListener('change', function() {
+            document.getElementById('termsError').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
